@@ -1,0 +1,164 @@
+{
+  "version": "v1.0.0",
+  "algorithm": "RandomForest + IsolationForest Ensemble",
+  "dataset_name": "transactions_synthetic.csv",
+  "is_synthetic_dataset": true,
+  "disclaimer": "Model trained on a synthetic labeled transaction dataset for educational demonstration. Predictions do not constitute real-world fraud determinations.",
+  "trained_at": "2026-12-25T05:11:43.735281+00:00",
+  "total_samples": 6000,
+  "train_samples": 4800,
+  "test_samples": 1200,
+  "fraud_samples": 450,
+  "fraud_rate": 0.075,
+  "missing_values_imputed": {
+    "merchant_category": 40,
+    "device_type": 37,
+    "account_age_days": 34,
+    "avg_amount_last_30d": 43,
+    "distance_from_home_km": 29
+  },
+  "hyperparameters": {
+    "n_estimators": 200,
+    "max_depth": 14,
+    "contamination": 0.08,
+    "test_size": 0.2,
+    "random_state": 42,
+    "ensemble_weights": {
+      "random_forest": 0.7,
+      "isolation_forest": 0.3
+    }
+  },
+  "metrics": {
+    "accuracy": 0.995,
+    "precision": 0.9565,
+    "recall": 0.9778,
+    "f1_score": 0.967,
+    "roc_auc": 0.9998,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          1106,
+          4
+        ],
+        [
+          2,
+          88
+        ]
+      ],
+      "tn": 1106,
+      "fp": 4,
+      "fn": 2,
+      "tp": 88
+    }
+  },
+  "random_forest_metrics": {
+    "accuracy": 0.9942,
+    "precision": 0.9368,
+    "recall": 0.9889,
+    "f1_score": 0.9622,
+    "roc_auc": 0.9999,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          1104,
+          6
+        ],
+        [
+          1,
+          89
+        ]
+      ],
+      "tn": 1104,
+      "fp": 6,
+      "fn": 1,
+      "tp": 89
+    }
+  },
+  "isolation_forest_metrics": {
+    "accuracy": 0.96,
+    "precision": 0.71,
+    "recall": 0.7889,
+    "f1_score": 0.7474,
+    "roc_auc": 0.9765,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          1081,
+          29
+        ],
+        [
+          19,
+          71
+        ]
+      ],
+      "tn": 1081,
+      "fp": 29,
+      "fn": 19,
+      "tp": 71
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "distance_log",
+      "importance": 0.2023
+    },
+    {
+      "feature": "distance_from_home_km",
+      "importance": 0.1973
+    },
+    {
+      "feature": "velocity_risk",
+      "importance": 0.1286
+    },
+    {
+      "feature": "tx_count_last_24h",
+      "importance": 0.0988
+    },
+    {
+      "feature": "amount_to_avg_ratio",
+      "importance": 0.0819
+    },
+    {
+      "feature": "account_age_days",
+      "importance": 0.0615
+    },
+    {
+      "feature": "amount",
+      "importance": 0.0417
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.0401
+    },
+    {
+      "feature": "is_new_device",
+      "importance": 0.033
+    },
+    {
+      "feature": "is_night_tx",
+      "importance": 0.0214
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.0197
+    },
+    {
+      "feature": "transaction_hour",
+      "importance": 0.019
+    },
+    {
+      "feature": "is_international",
+      "importance": 0.0127
+    },
+    {
+      "feature": "high_risk_merchant",
+      "importance": 0.0096
+    },
+    {
+      "feature": "international_new_device",
+      "importance": 0.0076
+    }
+  ],
+  "artifact_path": "models/v1.0.0",
+  "notes": "Ensemble of Random Forest Classifier + Isolation Forest on synthetic labeled dataset"
+}
